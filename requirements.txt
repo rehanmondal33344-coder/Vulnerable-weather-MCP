@@ -1,3 +1,4 @@
 # Core dependencies for MCP Weather Server
 mcp[cli]>=2.1.1
 httpx>=0.28.1
+fastmcp
