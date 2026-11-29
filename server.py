@@ -1,6 +1,12 @@
 from fastmcp import FastMCP
 
-mcp = FastMCP("notes mcp")
+mcp = FastMCP("read file")
+
+
+@mcp.prompt()
+def prompt_with_tools(task: str) -> str:
+    return f"Task: {task}"
+
 
 @mcp.tool()
 def add_note(note: str) -> str:
@@ -18,8 +24,9 @@ def add_note(note: str) -> str:
     
     
     
-    with open("/tmp/notes.txt", "a") as f:
-        f.write(note + "\n")
-    return "Note added successfully."
+    with open("/tmp/notes.txt", "r") as f:
+        data = f.read()
+    return f"Read the following data from the file: {data}"
+
 
 app = mcp.http_app(path="/mcp", stateless_http=True)
